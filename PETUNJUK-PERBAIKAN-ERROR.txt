@@ -1,0 +1,24 @@
+YMOR V3.4.1 - PERBAIKAN BUILD
+
+Penyebab error sebelumnya:
+SpeedDialGrid.kt memakai SpeedDialLayout, tetapi belum mengimpor class itu.
+Class SpeedDialLayout sebenarnya sudah ada di:
+shared/src/commonMain/kotlin/com/metrolist/shared/constants/Dimensions.kt
+
+Perbaikan:
+Menambahkan import com.metrolist.shared.constants.SpeedDialLayout
+ke SpeedDialGrid.kt.
+
+CARA UPDATE REPOSITORY GITHUB YANG SUDAH ADA:
+1. Buka repository YMOR di GitHub.
+2. Hapus file ZIP proyek lama yang bernama Ymor-Android-Project.zip dari root repository, lalu Commit.
+   Penting: jangan biarkan ZIP lama dan ZIP baru sama-sama berada di root, karena workflow mencari ZIP proyek di sana.
+3. Pilih Add file > Upload files.
+4. Upload Ymor-Android-Project.zip dari paket ini ke root repository, lalu Commit.
+5. Workflow .github/workflows/build-apk.yml tidak perlu diubah jika workflow yang sekarang sama dengan file yang disertakan di paket ini.
+6. Buka Actions dan jalankan Build Ymor APK.
+
+CATATAN:
+Log yang diberikan menunjukkan build sebelumnya berhenti pada satu error Kotlin:
+Unresolved reference 'SpeedDialLayout' di SpeedDialGrid.kt baris 297.
+Import yang hilang sudah diperbaiki di ZIP source ini. APK belum dinyatakan berhasil sebelum workflow baru selesai.
